@@ -5,497 +5,567 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PAE Caso Clínico 3 — Puerperio Quirúrgico de Alto Riesgo</title>
 <style>
-  :root {
-    --navy: #14364d;
-    --teal: #1d7874;
-    --teal-light: #e6f4f1;
-    --red: #b91c1c;
-    --red-bg: #fef2f2;
-    --amber: #b45309;
-    --amber-bg: #fffbeb;
-    --green: #15803d;
-    --green-bg: #f0fdf4;
-    --bg: #f4f7f9;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #475569;
-    --border: #cbd5e1;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding: 16px;
-  }
-  .container { max-width: 1120px; margin: 0 auto; }
-  header {
-    background: linear-gradient(135deg, var(--navy), #1e4e6e);
-    color: #fff;
-    padding: 24px;
-    border-radius: 14px;
-    margin-bottom: 18px;
-    box-shadow: 0 6px 20px rgba(20,54,77,0.18);
-  }
-  header h1 { font-size: 1.55rem; letter-spacing: 0.3px; margin-bottom: 6px; }
-  .meta-bar {
-    display: flex; flex-wrap: wrap; gap: 10px 20px;
-    font-size: 0.92rem; opacity: 0.95; margin-top: 8px;
-  }
-  .badge {
-    background: rgba(255,255,255,0.16);
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-weight: 600;
-  }
-  .toolbar {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    margin-bottom: 18px;
-  }
-  button {
-    cursor: pointer;
-    border: none;
-    border-radius: 8px;
-    padding: 9px 14px;
-    font-weight: 600;
-    font-size: 0.88rem;
-    transition: all 0.15s ease;
-  }
-  .btn-primary { background: var(--teal); color: #fff; }
-  .btn-primary:hover { background: #155e5b; }
-  .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
-  .btn-outline:hover { background: #e2e8f0; }
+:root{
+  --ink:#0f172a; --text:#1e293b; --muted:#475569; --bg:#f1f5f9; --card:#fff; --line:#cbd5e1;
+  --dark1:#0b1020; --dark2:#1b1033; --dark3:#3a0f2e;
+  --red:#be123c; --red-bg:#fff1f2; --red-line:#fda4af;
+  --purple:#6d28d9; --purple-bg:#f5f3ff; --purple-line:#c4b5fd;
+  --teal:#0f766e; --teal-bg:#f0fdfa; --teal-line:#99f6e4;
+  --blue:#1d4ed8; --blue-bg:#eff6ff; --blue-line:#bfdbfe;
+  --green:#15803d; --green-bg:#f0fdf4; --green-line:#bbf7d0;
+  --amber:#b45309; --amber-bg:#fffbeb;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px 28px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 
-  .step-card {
-    background: var(--card);
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    margin-bottom: 18px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-  }
-  .step-header {
-    background: var(--navy);
-    color: #fff;
-    padding: 12px 18px;
-    font-weight: 700;
-    font-size: 1.05rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .step-header.alert-header { background: #7f1d1d; }
-  .step-body { padding: 18px; }
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 12px}
+.topbar-in{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid;background:#fff;transition:transform .15s,box-shadow .15s}
+.chip:hover{transform:translateY(-1px)}
+.chip.c0{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.c1{color:#9f1239;border-color:#fda4af;background:#fff1f2}
+.chip.c2{color:#6d28d9;border-color:#ddd6fe;background:#faf5ff}
+.chip.c3{color:#0f766e;border-color:#99f6e4;background:#f0fdfa}
+.chip.c4{color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff}
+.chip.c5{color:#166534;border-color:#bbf7d0;background:#f0fdf4}
+.chip.active{box-shadow:0 0 0 3px rgba(15,23,42,.18)}
+.tool{font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:8px}
+.tool.mode{background:#fef3c7;color:#78350f;border:1.5px solid #fcd34d}
+.tool.print{background:linear-gradient(90deg,#be123c,#6d28d9);color:#fff}
 
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+/* cabecera oscura */
+.hero{margin-top:14px;border-radius:22px;padding:22px 18px;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#4a1942 0%,transparent 60%),linear-gradient(135deg,var(--dark1),var(--dark2) 60%,var(--dark3));box-shadow:0 12px 30px rgba(15,16,32,.35)}
+.pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#e9d5ff;margin-bottom:10px}
+.hero,.box,.sh,.q,.ck,.opt{overflow-wrap:anywhere}
+.hero h1{font-size:1.55rem;line-height:1.2;letter-spacing:.2px;margin-bottom:12px}
+.hero .dx{font-size:.95rem;color:#e2e8f0}
+.hero .dx b.p{color:#fcd34d}.hero .dx b.d{color:#fda4af}
+.hero .team{margin-top:10px;font-size:.84rem;color:#67e8f9;font-weight:600}
+.hero .svc{margin-top:6px;font-size:.84rem;color:#cbd5e1}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.stat{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.07)}
+.stat small{display:block;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:#cbd5e1;font-weight:700}
+.stat strong{display:block;margin-top:3px;font-size:.95rem}
+.stat.alert{border-color:rgba(251,113,133,.6);background:rgba(190,18,60,.22)}
+.stat.alert strong{color:#fcd34d}
+.stat.pain strong{color:#fdba74}
 
-  .box {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px;
-    background: #f8fafc;
-  }
-  .box.alert { background: var(--red-bg); border-color: #fecaca; }
-  .box.ok { background: var(--green-bg); border-color: #bbf7d0; }
-  .box h3 { font-size: 0.98rem; color: var(--navy); margin-bottom: 8px; }
-  .box.alert h3 { color: var(--red); }
+/* tarjetas de paso */
+.step{margin-top:18px;border-radius:22px;background:var(--card);border:2px solid;overflow:hidden;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+.step.s1{border-color:var(--red-line)}.step.s2{border-color:var(--purple-line)}.step.s3{border-color:var(--teal-line)}.step.s4{border-color:var(--blue-line)}.step.s5{border-color:var(--green-line)}
+.sh{display:flex;gap:12px;align-items:flex-start;padding:18px 16px;color:#fff}
+.s1 .sh{background:linear-gradient(135deg,#be123c,#c2410c)}
+.s2 .sh{background:linear-gradient(135deg,#4338ca,#7e22ce)}
+.s3 .sh{background:linear-gradient(135deg,#0f766e,#0e7490)}
+.s4 .sh{background:linear-gradient(135deg,#1d4ed8,#5b21b6)}
+.s5 .sh{background:linear-gradient(135deg,#166534,#0f766e)}
+.num{flex:0 0 36px;height:36px;border-radius:10px;background:#fff;font-weight:900;display:grid;place-items:center;font-size:1.1rem}
+.s1 .num{color:#be123c}.s2 .num{color:#6d28d9}.s3 .num{color:#0f766e}.s4 .num{color:#1d4ed8}.s5 .num{color:#166534}
+.sh h2{font-size:1.05rem;line-height:1.25}
+.sh p{font-size:.84rem;opacity:.95;margin-top:3px}
+.sb{padding:14px;display:grid;gap:14px}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.box h3{font-size:.98rem;margin-bottom:8px;color:var(--ink)}
+.box.red{background:var(--red-bg);border-color:var(--red-line)}
+.box.purple{background:var(--purple-bg);border-color:var(--purple-line)}
+.box.ok{background:var(--green-bg);border-color:var(--green-line)}
+.box ul{margin-left:18px;font-size:.9rem}.box li{margin-top:4px}
+.box p{font-size:.92rem}
+.sub{font-size:.82rem;color:var(--muted);margin-bottom:8px}
+hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.grid2{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.grid2>*,.sb>*,.stats>*,.vitals>*,.presets>*{min-width:0}
+.tagp{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:4px 11px;border-radius:999px;margin-bottom:8px;color:#fff;background:var(--red)}
+.tagp.alt{background:var(--teal)}
+.tagd{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#ffe4e6;color:#9f1239;margin-bottom:8px}
+.tagd.t{background:#ccfbf1;color:#115e59}
+.note{margin-top:10px;border-left:4px solid var(--teal);background:#f1f5f9;padding:9px 12px;border-radius:0 10px 10px 0;font-size:.86rem}
+.red .note{border-color:var(--red);background:#fff}
 
-  .vital-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 10px 0;
-  }
-  .vital-pill {
-    background: #0f172a;
-    color: #38bdf8;
-    padding: 8px;
-    border-radius: 8px;
-    text-align: center;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  .vital-pill.warn { color: #f87171; border: 1px solid #ef4444; }
-  .vital-pill small { display: block; font-size: 0.7rem; color: #94a3b8; }
-  .vital-pill strong { font-size: 1.05rem; }
+/* paneles oscuros (signos y simulador) */
+.dark{background:linear-gradient(160deg,#0b1020,#151a33);color:#e2e8f0;border-radius:18px;padding:14px;border:1px solid #27304f}
+.vitals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.vt{border-radius:14px;padding:10px 12px;border:1px solid #334155;background:rgba(255,255,255,.04)}
+.vt small{display:block;font-family:var(--mono);font-size:.68rem;color:#94a3b8}
+.vt b{font-family:var(--mono);font-size:1.5rem;display:block;margin-top:2px}
+.vt.warn{border-color:#be123c;background:rgba(190,18,60,.14)}.vt.warn b{color:#fb7185}
+.vt.fc b{color:#4ade80}.vt.o2 b{color:#38bdf8}.vt.fr b{color:#fbbf24}.vt.tp b{color:#c4b5fd}
+.vt.wide{grid-column:1/-1}
+.sim{margin-top:14px}
+.sim h3{color:#fcd34d;font-size:.9rem;letter-spacing:.02em;text-transform:uppercase}
+.sim .rng{font-size:.8rem;color:#cbd5e1;margin:4px 0 10px}
+.sim .rng b{color:#4ade80}.sim .rng i{color:#fb7185;font-style:normal;font-weight:700}
+.presets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.preset{border-radius:12px;padding:10px;color:#fff;font-weight:700;font-size:.85rem;border:2px solid transparent}
+.preset small{display:block;font-weight:600;opacity:.9}
+.preset.in{background:#be123c}.preset.est{background:#047857}
+.preset[aria-pressed="true"]{border-color:#fff}
+.sl{display:flex;justify-content:space-between;font-size:.84rem;margin-top:8px;font-weight:600}
+.sl output{font-family:var(--mono);font-weight:700}
+input[type=range]{width:100%;height:28px;accent-color:#f59e0b;background:transparent}
+.gauge{margin-top:12px;background:#080c18;border:1px solid #27304f;border-radius:16px;padding:10px 8px 12px;text-align:center}
+.gauge svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.needle{transform-origin:150px 150px;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.icv{font-family:var(--mono);font-size:1.7rem;font-weight:800;margin-top:2px;transition:color .3s}
+.ics{font-size:.84rem;font-weight:700;padding:0 10px}
+.ic-bad{color:#fb7185}.ic-mid{color:#fbbf24}.ic-ok{color:#4ade80}
 
-  .sim-controls {
-    background: #fff;
-    border: 1px solid #fecaca;
-    border-radius: 8px;
-    padding: 10px;
-    margin-top: 10px;
-  }
-  .sim-controls label { display: block; font-size: 0.82rem; font-weight: 600; margin-top: 6px; }
-  input[type="range"] { width: 100%; }
+/* útero */
+.uter{display:flex;gap:14px;align-items:center;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.uc{flex:0 0 76px;height:76px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;font-size:.76rem;transition:transform .4s,background .4s,border-color .4s,color .4s}
+.uc.soft{background:#fee2e2;border:3px dashed #dc2626;color:#991b1b;transform:scale(1.08)}
+.uc.firm{background:#dcfce7;border:3px solid #16a34a;color:#166534;transform:scale(.88)}
+.uter .d{font-size:.85rem}
+.btn{margin-top:10px;background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.84rem}
 
-  .uterus-visual {
-    display: flex; align-items: center; gap: 14px;
-    background: #fff; border: 1px solid var(--border);
-    border-radius: 10px; padding: 12px; margin-top: 10px;
-  }
-  .uterus-circle {
-    width: 72px; height: 72px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 0.78rem; text-align: center;
-    transition: all 0.3s ease; flex-shrink: 0;
-  }
-  .uterus-soft { background: #fee2e2; border: 3px dashed #dc2626; color: #991b1b; transform: scale(1.08); }
-  .uterus-firm { background: #dcfce7; border: 3px solid #16a34a; color: #166534; transform: scale(0.88); }
+/* EVA */
+.eva{display:flex;gap:4px;margin-top:10px}
+.eva button{flex:1;min-width:0;aspect-ratio:1/1.1;border-radius:9px;font-weight:800;font-size:.92rem;color:#111;border:3px solid transparent;transition:transform .15s,border-color .15s}
+.eva button:hover{transform:translateY(-2px)}
+.eva button[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.12)}
+.evalbl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.evalbl span{font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;color:#fff}
+.evalbl .a{background:#be123c}.evalbl .b{background:#047857}
+.evares{margin-top:10px;font-size:.9rem;font-weight:700}
 
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
-  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
-  th { background: var(--teal-light); color: var(--navy); font-weight: 700; }
-  td.num, th.num { text-align: center; }
+/* NOC */
+.seg{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--teal);border-radius:10px;overflow:hidden;width:100%;margin-bottom:10px}
+.seg button{flex:1 1 150px;background:#fff;color:var(--teal);font-weight:700;font-size:.82rem;padding:8px 12px}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.ind{padding:10px 0;border-top:1px solid #e2e8f0}
+.ind:first-of-type{border-top:0}
+.ind .nm{font-size:.88rem}.ind .nm b{color:var(--ink)}
+.bar{position:relative;height:12px;border-radius:999px;background:#e2e8f0;margin-top:7px;overflow:visible}
+.fill{height:100%;border-radius:999px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#dc2626,#f59e0b,#16a34a)}
+.fillwrap{position:absolute;inset:0;border-radius:999px;overflow:hidden}
+.fill{background-size:var(--bs,100%) 100%;background-repeat:no-repeat}
+.dia{position:absolute;top:-4px;width:3px;height:20px;background:var(--ink);border-radius:2px}
+.ik{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--muted);margin-top:6px}
+.ik b{color:var(--ink)}
+.scale{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-top:4px}
 
-  .tag-code {
-    display: inline-block;
-    background: var(--navy);
-    color: #fff;
-    font-weight: 700;
-    font-size: 0.8rem;
-    padding: 2px 8px;
-    border-radius: 6px;
-    margin-bottom: 6px;
-  }
-  .tag-code.pain { background: var(--teal); }
+/* checklist */
+.prog{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;color:#1e3a8a;margin-bottom:10px}
+.pbar{flex:1;height:8px;background:#dbeafe;border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#1d4ed8;width:0;transition:width .4s}
+.nic{display:inline-block;font-size:.74rem;font-weight:800;color:#fff;background:#1d4ed8;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.ck{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;font-size:.88rem}
+.ck .bx{flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #94a3b8;background:#fff;display:grid;place-items:center;color:#fff;font-weight:900;font-size:.8rem;line-height:1;transition:background .2s,border-color .2s}
+.ck[aria-pressed="true"]{background:#eff6ff;border-color:#93c5fd}
+.ck[aria-pressed="true"] .bx{background:#1d4ed8;border-color:#1d4ed8}
+.ck[aria-pressed="true"] .bx::after{content:"✓"}
 
-  .check-item {
-    display: flex; align-items: flex-start; gap: 8px;
-    padding: 8px; border-bottom: 1px solid #e2e8f0;
-    font-size: 0.88rem;
-  }
-  .check-item:last-child { border-bottom: none; }
-  .check-item input { margin-top: 4px; transform: scale(1.15); }
+/* quiz */
+.q{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#f8fafc}
+.q p{font-weight:700;font-size:.92rem;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px;margin-top:6px;font-size:.86rem}
+.opt .r{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid #94a3b8;margin-top:2px}
+.opt.sel.good{border-color:#16a34a;background:#f0fdf4}.opt.sel.good .r{background:#16a34a;border-color:#16a34a}
+.opt.sel.bad{border-color:#dc2626;background:#fef2f2}.opt.sel.bad .r{background:#dc2626;border-color:#dc2626}
+.fb{margin-top:8px;font-size:.84rem;font-weight:700;min-height:1.2em}
+.fb.good{color:#15803d}.fb.bad{color:#b91c1c}
+footer{margin-top:20px;text-align:center;font-size:.8rem;color:var(--muted);padding:0 8px}
 
-  .fundamento-box {
-    background: #f1f5f9;
-    border-left: 4px solid var(--teal);
-    padding: 10px 12px;
-    margin-top: 10px;
-    font-size: 0.84rem;
-    border-radius: 0 8px 8px 0;
-  }
+body.compact .note{display:none}
 
-  .quiz-q { margin-bottom: 12px; padding: 10px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border); }
-  .quiz-q p { font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; }
-  .quiz-opts { display: flex; flex-wrap: wrap; gap: 6px; }
-  .quiz-opts button { font-size: 0.8rem; padding: 6px 10px; }
-  .feedback { margin-top: 6px; font-size: 0.82rem; font-weight: 600; }
+/* aparición */
+.reveal{transition:opacity .6s ease,transform .6s ease}
+.reveal.pre{opacity:0;transform:translateY(18px)}
 
-  footer {
-    text-align: center;
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin-top: 14px;
-    padding-bottom: 20px;
-  }
-  @media print {
-    .toolbar, .sim-controls, .quiz-opts { display: none !important; }
-    body { background: #fff; padding: 0; }
-    .step-card { break-inside: avoid; box-shadow: none; }
-  }
+@media (min-width:720px){
+  .wrap{padding:0 20px 40px}
+  .hero{padding:30px 28px}.hero,.box,.sh,.q,.ck,.opt{overflow-wrap:anywhere}
+.hero h1{font-size:2.1rem}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .vitals{grid-template-columns:repeat(3,minmax(0,1fr))}.vt.wide{grid-column:auto}
+  .sb{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+  .reveal.pre{opacity:1;transform:none}
+}
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:11pt}
+  .topbar,.sim,.btn,.seg,.eva button:not([aria-pressed="true"]){display:none !important}
+  .eva{display:none}
+  .evares{display:none}
+  .wrap{padding:0;max-width:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .reveal.pre{opacity:1 !important;transform:none !important}
+  .step,.box,.hero,.q{break-inside:avoid;box-shadow:none}
+  .hero{border-radius:12px}
+  .ck{break-inside:avoid}
+  .opt{border-color:#94a3b8}
+  .fill{transition:none}
+}
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
+<nav class="topbar" aria-label="Navegación del caso">
+  <div class="topbar-in">
+    <button class="chip c0 active" data-go="top">Vista Completa</button>
+    <button class="chip c1" data-go="p1">1. Valoración</button>
+    <button class="chip c2" data-go="p2">2. NANDA-I</button>
+    <button class="chip c3" data-go="p3">3. Metas NOC</button>
+    <button class="chip c4" data-go="p4">4. NIC</button>
+    <button class="chip c5" data-go="p5">5. Evaluación</button>
+    <button class="tool mode" id="modeBtn" aria-pressed="false">Modo: Infografía Completa</button>
+    <button class="tool print" onclick="window.print()">Imprimir / PDF</button>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero reveal">
+    <span class="pill">Servicio: Recuperación Tococirugía</span>
     <h1>PROCESO DE ATENCIÓN DE ENFERMERÍA (PAE) — CASO CLÍNICO 3</h1>
-    <div><strong>Diagnóstico Médico:</strong> Puerperio quirúrgico inmediato (2 horas) por cesárea iterativa (G3, P1, C2) + sobredistensión uterina previa (macrosomía fetal 4,250 g) y desproporción cefalopélvica.</div>
-    <div class="meta-bar">
-      <span class="badge">Paciente: K. S. R. (32 años / Femenino)</span>
-      <span class="badge">Servicio: Recuperación Tococirugía</span>
-      <span class="badge">Equipo: Eduardo Martínez Sánchez • Angel Romero Jaimes • Agustin Flores Romero</span>
+    <div class="dx"><b class="p">Paciente:</b> K. S. R. (32 años / Femenino) &nbsp;|&nbsp; <b class="d">Diagnóstico Médico:</b> Puerperio quirúrgico inmediato (2 horas) por cesárea iterativa (G3, P1, C2) + sobredistensión uterina previa (macrosomía fetal 4,250 g) y desproporción cefalopélvica.</div>
+    <div class="team">Equipo: Eduardo Martínez Sánchez • Angel Romero Jaimes • Agustin Flores Romero</div>
+    <div class="stats">
+      <div class="stat"><small>Antecedente</small><strong>G3, P1, C2 • 4,250 g</strong></div>
+      <div class="stat alert"><small>Índice de choque</small><strong>IC = 1.08 (Alerta ≥1.0)</strong></div>
+      <div class="stat"><small>Pérdida acumulada</small><strong>Aprox. 250 mL</strong></div>
+      <div class="stat pain"><small>Escala dolor</small><strong>EVA 8/10 → ≤3/10</strong></div>
     </div>
   </header>
 
-  <div class="toolbar">
-    <button class="btn-primary" onclick="window.print()">Imprimir / Guardar en PDF</button>
-    <button class="btn-outline" onclick="toggleUterus()">Simular Masaje Uterino (Pinard)</button>
-    <button class="btn-outline" onclick="resetSim()">Restablecer Signos Basales del Caso</button>
-  </div>
-
   <!-- PASO 1 -->
-  <section class="step-card">
-    <div class="step-header">
-      <span>PASO 1: VALORACIÓN CLÍNICA Y AGRUPACIÓN DE DATOS SIGNIFICATIVOS</span>
-      <span>Enfoque ABCDE / Marjory Gordon</span>
-    </div>
-    <div class="step-body">
-      <div class="grid-3">
-        <div class="box">
-          <h3>1.1 Datos Subjetivos y 1.3 Antecedentes</h3>
-          <p><strong>Subjetivos:</strong> Dolor muy intenso en herida quirúrgica: <em>"Tengo un dolor muy fuerte en la herida, siento como si me jalaran por dentro"</em> (<strong>EVA 8/10</strong>). Refiere sentirse agotada.</p>
-          <hr style="margin:8px 0; border:0; border-top:1px solid #cbd5e1;">
-          <p><strong>Históricos / Factores de riesgo:</strong></p>
-          <ul style="margin-left:18px; font-size:0.86rem;">
-            <li>Multigesta (G3, P1, C2) con cesárea iterativa bajo bloqueo epidural.</li>
-            <li>Sobredistensión uterina previa por macrosomía fetal (4,250 g) y desproporción cefalopélvica.</li>
-            <li>Anemia leve preoperatoria: <strong>Hb 10.6 g/dL</strong> (menor al punto de corte gestacional de 11.0 g/dL), Hto 32%, Plaquetas 195,000/mm³.</li>
-            <li>Alergias: No consignadas en el caso.</li>
-          </ul>
-        </div>
+  <section class="step s1 reveal" id="p1">
+    <div class="sh"><div class="num">1</div><div><h2>PASO 1: VALORACIÓN CLÍNICA Y AGRUPACIÓN DE DATOS SIGNIFICATIVOS</h2><p>Enfoque ABCDE / Marjory Gordon</p></div></div>
+    <div class="sb">
+      <div class="box">
+        <h3>1.1 Datos Subjetivos y 1.3 Antecedentes</h3>
+        <p><strong>Subjetivos:</strong> Dolor muy intenso en herida quirúrgica: <em>"Tengo un dolor muy fuerte en la herida, siento como si me jalaran por dentro"</em> (<strong>EVA 8/10</strong>). Refiere sentirse agotada.</p>
+        <hr>
+        <p><strong>Históricos / Factores de riesgo:</strong></p>
+        <ul>
+          <li>Multigesta (G3, P1, C2) con cesárea iterativa bajo bloqueo epidural.</li>
+          <li>Sobredistensión uterina previa por macrosomía fetal (4,250 g) y desproporción cefalopélvica.</li>
+          <li>Anemia leve preoperatoria: <strong>Hb 10.6 g/dL</strong> (menor al punto de corte gestacional de 11.0 g/dL), Hto 32%, Plaquetas 195,000/mm³.</li>
+          <li>Alergias: No consignadas en el caso.</li>
+        </ul>
+      </div>
 
-        <div class="box alert">
-          <h3>1.2 Alerta Hemodinámica e Índice de Choque</h3>
-          <div class="vital-grid">
-            <div class="vital-pill warn"><small>TA (Basal 118/76)</small><strong id="v-tas">98</strong>/60 mmHg</div>
-            <div class="vital-pill warn"><small>Frecuencia Cardiaca</small><strong id="v-fc">106</strong> lpm</div>
-            <div class="vital-pill warn"><small>Índice Choque (FC/TAS)</small><strong id="v-ic">1.08</strong></div>
-            <div class="vital-pill"><small>Frec. Respiratoria</small><strong>20 rpm</strong></div>
-            <div class="vital-pill"><small>Temperatura</small><strong>36.4 °C</strong></div>
-            <div class="vital-pill"><small>Saturación SpO2</small><strong>97%</strong></div>
+      <div class="box red">
+        <h3>1.2 Alerta Hemodinámica e Índice de Choque</h3>
+        <div class="dark">
+          <div class="vitals">
+            <div class="vt warn"><small>TA (Basal 118/76)</small><b><span id="vTas">98</span>/60</b><small>mmHg</small></div>
+            <div class="vt warn fc"><small>Frecuencia Cardiaca</small><b id="vFc">106</b><small>lpm</small></div>
+            <div class="vt warn"><small>Índice Choque (FC/TAS)</small><b id="vIc">1.08</b></div>
+            <div class="vt fr"><small>Frec. Respiratoria</small><b>20</b><small>rpm</small></div>
+            <div class="vt tp"><small>Temperatura</small><b>36.4</b><small>°C</small></div>
+            <div class="vt o2"><small>Saturación SpO2</small><b>97%</b></div>
           </div>
-          <p id="ic-status" style="font-size:0.83rem; font-weight:700; color:#991b1b;">
-            ALERTA: IC = 106/98 ≈ 1.08 (Normal obstétrico: 0.7–0.9). Indica hipovolemia temprana compensada antes de hipotensión severa.
-          </p>
-          <div class="sim-controls">
-            <strong style="font-size:0.82rem;">Simulador Interactivo de Índice de Choque:</strong>
-            <label>FC: <span id="lbl-fc">106</span> lpm <input type="range" id="rng-fc" min="70" max="130" value="106" oninput="updateIC()"></label>
-            <label>TAS: <span id="lbl-tas">98</span> mmHg <input type="range" id="rng-tas" min="75" max="125" value="98" oninput="updateIC()"></label>
-          </div>
-        </div>
 
-        <div class="box">
-          <h3>Exploración Física Obstétrica</h3>
-          <ul style="margin-left:18px; font-size:0.86rem;">
-            <li><strong>Piel y mucosas:</strong> Consciente, ligeramente pálida.</li>
-            <li><strong>Útero:</strong> Palpable a nivel de cicatriz umbilical con tono moderadamente blando que responde parcialmente al masaje uterino.</li>
-            <li><strong>Loquios:</strong> Hemáticos moderados a abundantes (1 compresa empapada en 45 min; <strong>aprox. 250 mL acumulados</strong>).</li>
-            <li><strong>Herida y diuresis:</strong> Incisión Pfannenstiel con apósito limpio y seco; sonda Foley permeable drenando <strong>45 mL/h</strong> (meta ≥30 mL/h).</li>
-          </ul>
-          <div class="uterus-visual">
-            <div id="uterus-badge" class="uterus-circle uterus-soft">Útero<br>Hipotónico</div>
-            <div style="font-size:0.82rem;" id="uterus-desc">
-              <strong>Estado inicial:</strong> Tono moderadamente blando a nivel umbilical. Las ligaduras vivientes de Pinard requieren estimulación mecánica y uterotónicos.
+          <div class="sim">
+            <h3>Simulador Interactivo de Índice de Choque (IC = FC ÷ TAS)</h3>
+            <p class="rng">Normal obstétrico: <b>0.7–0.9</b> | Alerta hipovolemia temprana: <i>≥ 1.0</i></p>
+            <div class="presets">
+              <button class="preset in" id="pIn" aria-pressed="true">Ingreso<small>(106/98)</small></button>
+              
+            </div>
+            <label class="sl" for="rFc"><span>Frecuencia Cardiaca (FC):</span><output id="lFc">106 lpm</output></label>
+            <input type="range" id="rFc" min="70" max="130" value="106">
+            <label class="sl" for="rTas"><span>TA Sistólica (TAS):</span><output id="lTas">98 mmHg</output></label>
+            <input type="range" id="rTas" min="75" max="125" value="98">
+            <div class="gauge">
+              <svg viewBox="0 0 300 175" role="img" aria-label="Medidor del índice de choque">
+                <path id="aG" fill="none" stroke="#16a34a" stroke-width="18" stroke-linecap="butt"/>
+                <path id="aA" fill="none" stroke="#f59e0b" stroke-width="18"/>
+                <path id="aR" fill="none" stroke="#dc2626" stroke-width="18"/>
+                <g class="needle" id="needle"><line x1="150" y1="150" x2="150" y2="58" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/></g>
+                <circle cx="150" cy="150" r="7" fill="#f43f5e" stroke="#fff" stroke-width="2"/>
+              </svg>
+              <div class="icv ic-bad" id="icv">IC = 1.08</div>
+              <div class="ics ic-bad" id="ics"></div>
             </div>
           </div>
         </div>
+        <p id="icTxt" style="margin-top:10px;font-weight:700;color:#9f1239;font-size:.86rem">ALERTA: IC = 106/98 ≈ 1.08 (Normal obstétrico: 0.7–0.9). Indica hipovolemia temprana compensada antes de hipotensión severa.</p>
+      </div>
+
+      <div class="box">
+        <h3>Exploración Física Obstétrica</h3>
+        <ul>
+          <li><strong>Piel y mucosas:</strong> Consciente, ligeramente pálida.</li>
+          <li><strong>Útero:</strong> Palpable a nivel de cicatriz umbilical con tono moderadamente blando que responde parcialmente al masaje uterino.</li>
+          <li><strong>Loquios:</strong> Hemáticos moderados a abundantes (1 compresa empapada en 45 min; <strong>aprox. 250 mL acumulados</strong>).</li>
+          <li><strong>Herida y diuresis:</strong> Incisión Pfannenstiel con apósito limpio y seco; sonda Foley permeable drenando <strong>45 mL/h</strong> (meta ≥30 mL/h).</li>
+        </ul>
+        <div class="uter">
+          <div id="uc" class="uc soft">Útero<br>Hipotónico</div>
+          <div class="d" id="ud"><strong>Estado inicial:</strong> Tono moderadamente blando a nivel umbilical. Las ligaduras vivientes de Pinard requieren estimulación mecánica y uterotónicos.</div>
+        </div>
+        <button class="btn" id="uBtn">Simular Masaje Uterino (Pinard)</button>
+      </div>
+
+      <div class="box">
+        <h3>Escala Visual Analógica (EVA) interactiva</h3>
+        <p class="sub">Toca un valor de 0 a 10.</p>
+        <div class="eva" id="eva" role="group" aria-label="Escala EVA de 0 a 10"></div>
+        <div class="evalbl"><span class="a">Ingreso (8/10)</span><span class="b">Meta NOC (≤3/10)</span></div>
+        <div class="evares" id="evares" aria-live="polite">EVA 8/10 (Ingreso)</div>
       </div>
     </div>
   </section>
 
   <!-- PASO 2 -->
-  <section class="step-card">
-    <div class="step-header">
-      <span>PASO 2: DIAGNÓSTICOS DE ENFERMERÍA (TAXONOMÍA NANDA-I)</span>
-      <span>Priorización Clínica</span>
-    </div>
-    <div class="step-body">
-      <div class="grid-2">
-        <div class="box alert">
-          <span class="tag-code">PRIORIDAD 1 (VITAL — ABCDE: C) • DIAGNÓSTICO DE RIESGO</span>
-          <h3>00206 — Riesgo de sangrado</h3>
-          <p style="font-size:0.86rem;"><strong>Dominio 11:</strong> Seguridad/Protección | <strong>Clase 2:</strong> Lesión física</p>
-          <p style="font-size:0.88rem; margin-top:6px;"><strong>Enunciado:</strong> Riesgo de sangrado (00206) <strong>r/c</strong> hipotonía uterina incipiente (tono uterino moderadamente blando con respuesta parcial al masaje), asociado a complicaciones posparto por sobredistensión uterina previa (macrosomía fetal de 4,250 g), cesárea iterativa y anemia leve preoperatoria (Hb 10.6 g/dL).</p>
-          <div class="fundamento-box" style="border-color:#dc2626; background:#fff;">
-            <strong>¿Por qué 00206 y no 00205 (Riesgo de shock)?</strong> Porque la causa primaria activa es la hipotonía uterina posparto; actuar sobre la contractilidad miometrial detiene la pérdida hemática antes de instaurarse un estado de choque establecido.
-          </div>
-        </div>
-
-        <div class="box">
-          <span class="tag-code pain">PRIORIDAD 2 • DIAGNÓSTICO ENFOCADO EN EL PROBLEMA (PES)</span>
-          <h3>00132 — Dolor agudo</h3>
-          <p style="font-size:0.86rem;"><strong>Dominio 12:</strong> Confort | <strong>Clase 1:</strong> Confort físico</p>
-          <p style="font-size:0.88rem; margin-top:6px;"><strong>Enunciado:</strong> Dolor agudo (00132) <strong>r/c</strong> agente lesivo físico (traumatismo tisular quirúrgico secundario a cesárea iterativa con herida tipo Pfannenstiel), <strong>m/p</strong> expresión verbal de dolor intenso (<em>"siento como si me jalaran por dentro"</em>), puntuación EVA 8/10 y taquicardia (FC 106 lpm).</p>
-          <div class="fundamento-box">
-            <strong>Regla taxonómica:</strong> El dolor agudo descarga catecolaminas que elevan la FC (106 lpm); aliviarlo estabiliza la hemodinamia y facilita el apego y la lactancia materna.
-          </div>
-        </div>
+  <section class="step s2 reveal" id="p2">
+    <div class="sh"><div class="num">2</div><div><h2>PASO 2: DIAGNÓSTICOS DE ENFERMERÍA (TAXONOMÍA NANDA-I)</h2><p>Priorización Clínica</p></div></div>
+    <div class="sb">
+      <div class="box red">
+        <span class="tagp">PRIORIDAD 1 (VITAL — ABCDE: C) • DIAGNÓSTICO DE RIESGO</span><br>
+        <span class="tagd">Dominio 11: Seguridad/Protección • Clase 2: Lesión física</span>
+        <h3 style="font-size:1.15rem;color:#881337">00206 — Riesgo de sangrado</h3>
+        <p><strong>Enunciado:</strong> Riesgo de sangrado (00206) <strong>r/c</strong> hipotonía uterina incipiente (tono uterino moderadamente blando con respuesta parcial al masaje), asociado a complicaciones posparto por sobredistensión uterina previa (macrosomía fetal de 4,250 g), cesárea iterativa y anemia leve preoperatoria (Hb 10.6 g/dL).</p>
+        <div class="note"><strong>¿Por qué 00206 y no 00205 (Riesgo de shock)?</strong> Porque la causa primaria activa es la hipotonía uterina posparto; actuar sobre la contractilidad miometrial detiene la pérdida hemática antes de instaurarse un estado de choque establecido.</div>
+      </div>
+      <div class="box purple">
+        <span class="tagp alt" style="background:#6d28d9">PRIORIDAD 2 • DIAGNÓSTICO ENFOCADO EN EL PROBLEMA (PES)</span><br>
+        <span class="tagd" style="background:#ede9fe;color:#5b21b6">Dominio 12: Confort • Clase 1: Confort físico</span>
+        <h3 style="font-size:1.15rem;color:#4c1d95">00132 — Dolor agudo</h3>
+        <p><strong>Enunciado:</strong> Dolor agudo (00132) <strong>r/c</strong> agente lesivo físico (traumatismo tisular quirúrgico secundario a cesárea iterativa con herida tipo Pfannenstiel), <strong>m/p</strong> expresión verbal de dolor intenso (<em>"siento como si me jalaran por dentro"</em>), puntuación EVA 8/10 y taquicardia (FC 106 lpm).</p>
+        <div class="note" style="border-color:#6d28d9"><strong>Regla taxonómica:</strong> El dolor agudo descarga catecolaminas que elevan la FC (106 lpm); aliviarlo estabiliza la hemodinamia y facilita el apego y la lactancia materna.</div>
       </div>
     </div>
   </section>
 
   <!-- PASO 3 -->
-  <section class="step-card">
-    <div class="step-header">
-      <span>PASO 3: PLANIFICACIÓN DE RESULTADOS ESPERADOS (TAXONOMÍA NOC)</span>
-      <span>Escala Likert: 1 = Grave | 2 = Sustancial | 3 = Moderado | 4 = Leve | 5 = Ninguno</span>
-    </div>
-    <div class="step-body">
-      <div class="grid-2">
+  <section class="step s3 reveal" id="p3">
+    <div class="sh"><div class="num">3</div><div><h2>PASO 3: PLANIFICACIÓN DE RESULTADOS ESPERADOS (TAXONOMÍA NOC)</h2><p>Escala Likert: 1 = Grave | 2 = Sustancial | 3 = Moderado | 4 = Leve | 5 = Ninguno</p></div></div>
+    <div class="sb">
+      <div class="seg" role="group" aria-label="Vista de resultados">
+        <button id="vFin" aria-pressed="true">Vista: Evolución Completa (Final)</button>
+        <button id="vBas" aria-pressed="false">Simular Ingreso (Basal)</button>
+      </div>
+      <div class="grid2">
         <div class="box">
           <h3>NOC 0413 — Severidad de la pérdida de sangre</h3>
-          <p style="font-size:0.82rem; color:var(--muted);">Dominio II: Salud fisiológica / Clase E: Cardiopulmonar</p>
-          <table>
-            <thead>
-              <tr>
-                <th>Indicador NOC</th>
-                <th class="num">Basal</th>
-                <th class="num">Diana</th>
-                <th class="num">Tiempo</th>
-                <th class="num">Final</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>041301</strong> Pérdida sanguínea visible (aprox. 250 mL)</td><td class="num">3</td><td class="num">5 (Ninguno)</td><td class="num">2 hrs</td><td class="num"><strong>5</strong></td></tr>
-              <tr><td><strong>041309</strong> Disminución de PA sistólica (98 mmHg)</td><td class="num">3</td><td class="num">5 (Ninguno)</td><td class="num">2 hrs</td><td class="num"><strong>5</strong></td></tr>
-              <tr><td><strong>041310</strong> Disminución de PA diastólica (60 mmHg)</td><td class="num">3</td><td class="num">5 (Ninguno)</td><td class="num">2 hrs</td><td class="num"><strong>5</strong></td></tr>
-              <tr><td><strong>041313</strong> Palidez de piel y mucosas</td><td class="num">4</td><td class="num">5 (Ninguno)</td><td class="num">2 hrs</td><td class="num"><strong>5</strong></td></tr>
-            </tbody>
-          </table>
+          <p class="sub">Dominio II: Salud fisiológica / Clase E: Cardiopulmonar</p>
+          <div class="ind" data-b="3" data-d="5" data-f="5"><div class="nm"><b>041301</b> Pérdida sanguínea visible (aprox. 250 mL)</div><div class="bar"><div class="fillwrap"><div class="fill"></div></div><span class="dia"></span></div><div class="ik"><span>Basal <b>3</b></span><span>Diana <b>5 (Ninguno)</b></span><span>Tiempo <b>2 hrs</b></span><span>Final <b>5</b></span></div></div>
+          <div class="ind" data-b="3" data-d="5" data-f="5"><div class="nm"><b>041309</b> Disminución de PA sistólica (98 mmHg)</div><div class="bar"><div class="fillwrap"><div class="fill"></div></div><span class="dia"></span></div><div class="ik"><span>Basal <b>3</b></span><span>Diana <b>5 (Ninguno)</b></span><span>Tiempo <b>2 hrs</b></span><span>Final <b>5</b></span></div></div>
+          <div class="ind" data-b="3" data-d="5" data-f="5"><div class="nm"><b>041310</b> Disminución de PA diastólica (60 mmHg)</div><div class="bar"><div class="fillwrap"><div class="fill"></div></div><span class="dia"></span></div><div class="ik"><span>Basal <b>3</b></span><span>Diana <b>5 (Ninguno)</b></span><span>Tiempo <b>2 hrs</b></span><span>Final <b>5</b></span></div></div>
+          <div class="ind" data-b="4" data-d="5" data-f="5"><div class="nm"><b>041313</b> Palidez de piel y mucosas</div><div class="bar"><div class="fillwrap"><div class="fill"></div></div><span class="dia"></span></div><div class="ik"><span>Basal <b>4</b></span><span>Diana <b>5 (Ninguno)</b></span><span>Tiempo <b>2 hrs</b></span><span>Final <b>5</b></span></div></div>
+          <div class="scale"><span>1 Grave</span><span>3</span><span>5 Ninguno</span></div>
         </div>
-
         <div class="box">
           <h3>NOC 2102 — Nivel del dolor</h3>
-          <p style="font-size:0.82rem; color:var(--muted);">Dominio V: Salud percibida / Clase V: Sintomatología</p>
-          <table>
-            <thead>
-              <tr>
-                <th>Indicador NOC</th>
-                <th class="num">Basal</th>
-                <th class="num">Diana</th>
-                <th class="num">Tiempo</th>
-                <th class="num">Final</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>210201</strong> Dolor referido (meta EVA ≤3/10)</td><td class="num">2</td><td class="num">4 (Leve)</td><td class="num">1 hr</td><td class="num"><strong>4</strong></td></tr>
-              <tr><td><strong>210206</strong> Expresiones verbales de dolor</td><td class="num">2</td><td class="num">4 (Leve)</td><td class="num">1 hr</td><td class="num"><strong>4</strong></td></tr>
-              <tr><td><strong>210220</strong> Frecuencia del pulso radial (FC 106 lpm)</td><td class="num">3</td><td class="num">5 (Ninguno)</td><td class="num">1–2 hrs</td><td class="num"><strong>5</strong></td></tr>
-            </tbody>
-          </table>
+          <p class="sub">Dominio V: Salud percibida / Clase V: Sintomatología</p>
+          <div class="ind" data-b="2" data-d="4" data-f="4"><div class="nm"><b>210201</b> Dolor referido (meta EVA ≤3/10)</div><div class="bar"><div class="fillwrap"><div class="fill"></div></div><span class="dia"></span></div><div class="ik"><span>Basal <b>2</b></span><span>Diana <b>4 (Leve)</b></span><span>Tiempo <b>1 hr</b></span><span>Final <b>4</b></span></div></div>
+          <div class="ind" data-b="2" data-d="4" data-f="4"><div class="nm"><b>210206</b> Expresiones verbales de dolor</div><div class="bar"><div class="fillwrap"><div class="fill"></div></div><span class="dia"></span></div><div class="ik"><span>Basal <b>2</b></span><span>Diana <b>4 (Leve)</b></span><span>Tiempo <b>1 hr</b></span><span>Final <b>4</b></span></div></div>
+          <div class="ind" data-b="3" data-d="5" data-f="5"><div class="nm"><b>210220</b> Frecuencia del pulso radial (FC 106 lpm)</div><div class="bar"><div class="fillwrap"><div class="fill"></div></div><span class="dia"></span></div><div class="ik"><span>Basal <b>3</b></span><span>Diana <b>5 (Ninguno)</b></span><span>Tiempo <b>1–2 hrs</b></span><span>Final <b>5</b></span></div></div>
+          <div class="scale"><span>1 Grave</span><span>3</span><span>5 Ninguno</span></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- PASO 4 -->
-  <section class="step-card">
-    <div class="step-header">
-      <span>PASO 4: INTERVENCIONES Y EJECUCIÓN DE ENFERMERÍA (TAXONOMÍA NIC)</span>
-      <span>Checklist Clínico Interactivo</span>
-    </div>
-    <div class="step-body">
-      <div class="grid-2">
+  <section class="step s4 reveal" id="p4">
+    <div class="sh"><div class="num">4</div><div><h2>PASO 4: INTERVENCIONES Y EJECUCIÓN DE ENFERMERÍA (TAXONOMÍA NIC)</h2><p>Checklist Clínico Interactivo</p></div></div>
+    <div class="sb">
+      <div class="prog"><span id="pt">Progreso Checklist: 8 / 8 ejecutadas</span><div class="pbar"><i id="pb"></i></div></div>
+      <div class="grid2">
         <div class="box">
-          <h3>NIC 4026 — Disminución de la hemorragia: útero posparto</h3>
-          <div class="check-item"><input type="checkbox" checked><span><strong>Vigilancia hemodinámica y uterina:</strong> Monitorizar TA, FC, FR, SpO2, Índice de Choque, altura/tono uterino y loquios cada 15 min en la 1.ª hora y cada 30 min en la 2.ª hora (NOM-007); se mantiene cada 15 min en la 2.ª hora por indicación clínica.</span></div>
-          <div class="check-item"><input type="checkbox" checked><span><strong>Masaje uterino fúndico:</strong> Realizar masaje firme hasta lograr que el útero recupere su tono contraído (globo de seguridad de Pinard) y revalorar periódicamente.</span></div>
-          <div class="check-item"><input type="checkbox" checked><span><strong>Control de pérdidas y acceso vascular:</strong> Cuantificar objetivamente por gravimetría (sumando los aprox. 250 mL acumulados), vigilar gasto urinario por Foley (≥30 mL/h; actual 45 mL/h) y mantener vía venosa periférica permeable de grueso calibre.</span></div>
-          <div class="check-item"><input type="checkbox" checked><span><strong>Uterotónicos y alerta obstétrica:</strong> Administrar fármacos uterotónicos prescritos y notificar de inmediato si la pérdida alcanza el umbral de hemorragia en cesárea (<strong>≥1,000 mL</strong>) o persiste IC ≥1.0.</span></div>
-          <div class="fundamento-box">
-            <strong>NIC de apoyo 6930 — Cuidados posparto:</strong> Inspeccionar herida tipo Pfannenstiel (apósito limpio y seco), valorar mucosas y asegurar vaciamiento vesical continuo por Foley para evitar desplazamiento uterino.
-          </div>
+          <span class="nic">NIC 4026</span>
+          <h3>Disminución de la hemorragia: útero posparto</h3>
+          <button class="ck" aria-pressed="true"><span class="bx"></span><span><strong>Vigilancia hemodinámica y uterina:</strong> Monitorizar TA, FC, FR, SpO2, Índice de Choque, altura/tono uterino y loquios cada 15 min en la 1.ª hora y cada 30 min en la 2.ª hora (NOM-007); se mantiene cada 15 min en la 2.ª hora por indicación clínica.</span></button>
+          <button class="ck" aria-pressed="true"><span class="bx"></span><span><strong>Masaje uterino fúndico:</strong> Realizar masaje firme hasta lograr que el útero recupere su tono contraído (globo de seguridad de Pinard) y revalorar periódicamente.</span></button>
+          <button class="ck" aria-pressed="true"><span class="bx"></span><span><strong>Control de pérdidas y acceso vascular:</strong> Cuantificar objetivamente por gravimetría (sumando los aprox. 250 mL acumulados), vigilar gasto urinario por Foley (≥30 mL/h; actual 45 mL/h) y mantener vía venosa periférica permeable de grueso calibre.</span></button>
+          <button class="ck" aria-pressed="true"><span class="bx"></span><span><strong>Uterotónicos y alerta obstétrica:</strong> Administrar fármacos uterotónicos prescritos y notificar de inmediato si la pérdida alcanza el umbral de hemorragia en cesárea (<strong>≥1,000 mL</strong>) o persiste IC ≥1.0.</span></button>
+          <div class="note"><strong>NIC de apoyo 6930 — Cuidados posparto:</strong> Inspeccionar herida tipo Pfannenstiel (apósito limpio y seco), valorar mucosas y asegurar vaciamiento vesical continuo por Foley para evitar desplazamiento uterino.</div>
         </div>
-
         <div class="box">
-          <h3>NIC 1410 — Manejo del dolor: agudo</h3>
-          <div class="check-item"><input type="checkbox" checked><span><strong>Valoración estandarizada:</strong> Evaluar localización, características e intensidad del dolor con escala EVA antes y 30 minutos después de cada analgésico.</span></div>
-          <div class="check-item"><input type="checkbox" checked><span><strong>Analgesia multimodal:</strong> Administrar analgésicos prescritos compatibles con lactancia materna, verificando previamente TA y FC.</span></div>
-          <div class="check-item"><input type="checkbox" checked><span><strong>Posicionamiento antiálgico:</strong> Colocar en posición semi-Fowler baja o decúbito supino con almohada bajo rodillas (ligera flexión) para reducir tensión en herida Pfannenstiel.</span></div>
-          <div class="check-item"><input type="checkbox" checked><span><strong>Educación mecánica:</strong> Enseñar respiración lenta y contención suave de la herida con almohada al toser o movilizarse.</span></div>
-          <div class="fundamento-box">
-            <strong>NIC de apoyo 6482 — Manejo ambiental: confort:</strong> Iluminación tenue, reducción de ruido y confort térmico con cobijas tibias (Temp actual 36.4 °C) agrupando cuidados para favorecer el descanso.
-          </div>
+          <span class="nic">NIC 1410</span>
+          <h3>Manejo del dolor: agudo</h3>
+          <button class="ck" aria-pressed="true"><span class="bx"></span><span><strong>Valoración estandarizada:</strong> Evaluar localización, características e intensidad del dolor con escala EVA antes y 30 minutos después de cada analgésico.</span></button>
+          <button class="ck" aria-pressed="true"><span class="bx"></span><span><strong>Analgesia multimodal:</strong> Administrar analgésicos prescritos compatibles con lactancia materna, verificando previamente TA y FC.</span></button>
+          <button class="ck" aria-pressed="true"><span class="bx"></span><span><strong>Posicionamiento antiálgico:</strong> Colocar en posición semi-Fowler baja o decúbito supino con almohada bajo rodillas (ligera flexión) para reducir tensión en herida Pfannenstiel.</span></button>
+          <button class="ck" aria-pressed="true"><span class="bx"></span><span><strong>Educación mecánica:</strong> Enseñar respiración lenta y contención suave de la herida con almohada al toser o movilizarse.</span></button>
+          <div class="note"><strong>NIC de apoyo 6482 — Manejo ambiental: confort:</strong> Iluminación tenue, reducción de ruido y confort térmico con cobijas tibias (Temp actual 36.4 °C) agrupando cuidados para favorecer el descanso.</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- PASO 5 -->
-  <section class="step-card">
-    <div class="step-header">
-      <span>PASO 5: EVALUACIÓN CLÍNICA Y AUTOEVALUACIÓN DEL CASO</span>
-      <span>Resultados Post-Intervención</span>
-    </div>
-    <div class="step-body">
-      <div class="grid-2">
+  <section class="step s5 reveal" id="p5">
+    <div class="sh"><div class="num">5</div><div><h2>PASO 5: EVALUACIÓN CLÍNICA Y AUTOEVALUACIÓN DEL CASO</h2><p>Resultados Post-Intervención</p></div></div>
+    <div class="sb">
+      <div class="grid2">
         <div class="box ok">
           <h3>Evaluación NOC 0413 — [X] LOGRADO (Puntuación Diana Alcanzada)</h3>
-          <p style="font-size:0.87rem;">Tras ejecutar masaje uterino fúndico firme con revaloración periódica, administrar uterotónicos prescritos y cuantificar objetivamente los loquios conforme a la <strong>NOM-007-SSA2-2016</strong> y la <strong>GPC de Hemorragia Posparto</strong>, se logra contracción miometrial firme (globo de seguridad de Pinard), cese del sangrado activo (loquios hemáticos reducidos a flujo fisiológico esperado), desaparición de palidez cutánea y recuperación hemodinámica (TA cercana a basal 118/76 mmHg, FC &lt;100 lpm e Índice de Choque &lt;0.9).</p>
+          <p>Tras ejecutar masaje uterino fúndico firme con revaloración periódica, administrar uterotónicos prescritos y cuantificar objetivamente los loquios conforme a la <strong>NOM-007-SSA2-2016</strong> y la <strong>GPC de Hemorragia Posparto</strong>, se logra contracción miometrial firme (globo de seguridad de Pinard), cese del sangrado activo (loquios hemáticos reducidos a flujo fisiológico esperado), desaparición de palidez cutánea y recuperación hemodinámica (TA cercana a basal 118/76 mmHg, FC &lt;100 lpm e Índice de Choque &lt;0.9).</p>
         </div>
         <div class="box ok">
           <h3>Evaluación NOC 2102 — [X] LOGRADO (Puntuación Diana Alcanzada)</h3>
-          <p style="font-size:0.87rem;">Posterior a la administración de analgesia multimodal prescrita, colocación en posición semi-Fowler baja con flexión ligera de rodillas y medidas de confort ambiental, la intensidad del dolor desciende de EVA 8/10 a nivel leve (≤3/10), logrando alivio sintomático y estabilización de la frecuencia del pulso radial.</p>
+          <p>Posterior a la administración de analgesia multimodal prescrita, colocación en posición semi-Fowler baja con flexión ligera de rodillas y medidas de confort ambiental, la intensidad del dolor desciende de EVA 8/10 a nivel leve (≤3/10), logrando alivio sintomático y estabilización de la frecuencia del pulso radial.</p>
         </div>
       </div>
-
-      <div class="box" style="margin-top:14px;">
+      <div class="box">
         <h3>Autoevaluación Rápida de Coherencia Clínica</h3>
-        <div class="quiz-q">
+        <div class="q" data-ok="1">
           <p>1. ¿Cuál es el intervalo estándar de vigilancia en la 1.ª y 2.ª hora del puerperio según la NOM-007-SSA2-2016 (numeral 5.6.1.2)?</p>
-          <div class="quiz-opts">
-            <button class="btn-outline" onclick="ans(1, false)">Cada 15 min las dos horas por norma</button>
-            <button class="btn-outline" onclick="ans(1, true)">Cada 15 min (1.ª h) y cada 30 min (2.ª h); aquí cada 15 min en 2.ª h por indicación clínica</button>
-            <button class="btn-outline" onclick="ans(1, false)">Cada hora durante las primeras 4 horas</button>
-          </div>
-          <div class="feedback" id="fb-1"></div>
+          <button class="opt" data-v="0"><span class="r"></span><span>Cada 15 min las dos horas por norma</span></button>
+          <button class="opt" data-v="1"><span class="r"></span><span>Cada 15 min (1.ª h) y cada 30 min (2.ª h); aquí cada 15 min en 2.ª h por indicación clínica</span></button>
+          <button class="opt" data-v="0"><span class="r"></span><span>Cada hora durante las primeras 4 horas</span></button>
+          <div class="fb" aria-live="polite"></div>
         </div>
-        <div class="quiz-q">
+        <div class="q" data-ok="1">
           <p>2. ¿Por qué el Índice de Choque de 1.08 en esta paciente es una señal de alarma clave?</p>
-          <div class="quiz-opts">
-            <button class="btn-outline" onclick="ans(2, true)">Porque en obstetricia lo normal es 0.7–0.9 y ≥1.0 detecta hipovolemia temprana antes de hipotensión grave</button>
-            <button class="btn-outline" onclick="ans(2, false)">Porque indica fiebre puerperal</button>
-          </div>
-          <div class="feedback" id="fb-2"></div>
+          <button class="opt" data-v="1"><span class="r"></span><span>Porque en obstetricia lo normal es 0.7–0.9 y ≥1.0 detecta hipovolemia temprana antes de hipotensión grave</span></button>
+          <button class="opt" data-v="0"><span class="r"></span><span>Porque indica fiebre puerperal</span></button>
+          <div class="fb" aria-live="polite"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    Instrumento académico de Enfermería Gineco-Obstétrica • NANDA-I, NOC y NIC • NOM-007-SSA2-2016 • Equipo: Eduardo Martínez Sánchez, Angel Romero Jaimes, Agustin Flores Romero.
-  </footer>
+  <footer>Instrumento académico de Enfermería Gineco-Obstétrica • NANDA-I, NOC y NIC • NOM-007-SSA2-2016 • Equipo: Eduardo Martínez Sánchez, Angel Romero Jaimes, Agustin Flores Romero.</footer>
 </div>
 
 <script>
-  let contracted = false;
-  function updateIC() {
-    const fc = parseInt(document.getElementById('rng-fc').value, 10);
-    const tas = parseInt(document.getElementById('rng-tas').value, 10);
-    document.getElementById('lbl-fc').textContent = fc;
-    document.getElementById('lbl-tas').textContent = tas;
-    document.getElementById('v-fc').textContent = fc;
-    document.getElementById('v-tas').textContent = tas;
-    const ic = (fc / tas).toFixed(2);
-    document.getElementById('v-ic').textContent = ic;
-    const st = document.getElementById('ic-status');
-    if (parseFloat(ic) >= 1.0) {
-      st.style.color = '#991b1b';
-      st.textContent = `ALERTA: IC = ${fc}/${tas} ≈ ${ic} (Normal obstétrico: 0.7–0.9). Indica hipovolemia temprana compensada.`;
-    } else if (parseFloat(ic) > 0.9) {
-      st.style.color = '#b45309';
-      st.textContent = `VIGILANCIA: IC = ${fc}/${tas} ≈ ${ic} (Límite superior obstétrico). Continuar monitoreo estrecho.`;
-    } else {
-      st.style.color = '#15803d';
-      st.textContent = `ESTABLE: IC = ${fc}/${tas} ≈ ${ic} (Dentro de rango normal obstétrico 0.7–0.9).`;
-    }
+(function(){
+  var d=document, $=function(i){return d.getElementById(i)};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* navegación */
+  var chips=[].slice.call(d.querySelectorAll('[data-go]'));
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var t=$(c.dataset.go); if(t) t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });});
+  var ids=['p1','p2','p3','p4','p5'];
+  function setActive(id){chips.forEach(function(c){c.classList.toggle('active',c.dataset.go===id)})}
+  window.addEventListener('scroll',function(){
+    var cur='top',y=window.scrollY+160;
+    ids.forEach(function(i){if($(i).offsetTop<=y)cur=i});
+    setActive(cur);
+  },{passive:true});
+
+  /* aparición */
+  var rev=[].slice.call(d.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{threshold:.05});
+    rev.forEach(function(r){
+      if(r.getBoundingClientRect().top>window.innerHeight*.9){r.classList.add('pre');io.observe(r)}
+    });
   }
 
-  function toggleUterus() {
-    contracted = !contracted;
-    const badge = document.getElementById('uterus-badge');
-    const desc = document.getElementById('uterus-desc');
-    if (contracted) {
-      badge.className = 'uterus-circle uterus-firm';
-      badge.innerHTML = 'Globo de<br>Pinard';
-      desc.innerHTML = '<strong>Post-intervención (NIC 4026):</strong> Útero firme e involucionado por debajo de cicatriz umbilical. Hemostasia mecánica efectiva en el lecho placentario.';
-    } else {
-      badge.className = 'uterus-circle uterus-soft';
-      badge.innerHTML = 'Útero<br>Hipotónico';
-      desc.innerHTML = '<strong>Estado inicial:</strong> Tono moderadamente blando a nivel umbilical. Las ligaduras vivientes de Pinard requieren estimulación mecánica y uterotónicos.';
-    }
-  }
+  /* modo */
+  $('modeBtn').addEventListener('click',function(){
+    var on=d.body.classList.toggle('compact');
+    this.textContent=on?'Modo: Resumen (sin notas)':'Modo: Infografía Completa';
+    this.setAttribute('aria-pressed',on);
+  });
 
-  function resetSim() {
-    document.getElementById('rng-fc').value = 106;
-    document.getElementById('rng-tas').value = 98;
-    updateIC();
-    if (contracted) toggleUterus();
+  /* medidor */
+  var MIN=.4,MAX=1.6,CX=150,CY=150,R=100;
+  function pt(ic){var a=Math.PI*(1-(ic-MIN)/(MAX-MIN));return [CX+R*Math.cos(a),CY-R*Math.sin(a)]}
+  function arc(a,b){var p=pt(a),q=pt(b);return 'M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' A'+R+' '+R+' 0 0 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1)}
+  $('aG').setAttribute('d',arc(MIN,.9));$('aA').setAttribute('d',arc(.9,1));$('aR').setAttribute('d',arc(1,MAX));
+  var rf=$('rFc'),rt=$('rTas');
+  function upd(){
+    var fc=+rf.value,tas=+rt.value,ic=fc/tas,s=ic.toFixed(2);
+    $('lFc').textContent=fc+' lpm';$('lTas').textContent=tas+' mmHg';
+    $('vFc').textContent=fc;$('vTas').textContent=tas;$('vIc').textContent=s;
+    var c=Math.max(MIN,Math.min(MAX,ic)),deg=-90+180*(c-MIN)/(MAX-MIN);
+    $('needle').style.transform='rotate('+deg+'deg)';
+    var cls,msg,txt;
+    if(ic>=1){cls='ic-bad';msg='Elevado (≥1.0): indica hipovolemia temprana';txt='ALERTA: IC = '+fc+'/'+tas+' ≈ '+s+' (Normal obstétrico: 0.7–0.9). Indica hipovolemia temprana compensada.';$('icTxt').style.color='#9f1239'}
+    else if(ic>.9){cls='ic-mid';msg='Límite superior obstétrico';txt='VIGILANCIA: IC = '+fc+'/'+tas+' ≈ '+s+' (Límite superior obstétrico). Continuar monitoreo estrecho.';$('icTxt').style.color='#b45309'}
+    else{cls='ic-ok';msg='Dentro de rango normal obstétrico (0.7–0.9)';txt='ESTABLE: IC = '+fc+'/'+tas+' ≈ '+s+' (Dentro de rango normal obstétrico 0.7–0.9).';$('icTxt').style.color='#15803d'}
+    var v=$('icv');v.textContent='IC = '+s;v.className='icv '+cls;
+    $('ics').textContent=msg;$('ics').className='ics '+cls;$('icTxt').textContent=txt;
+    $('pIn').setAttribute('aria-pressed',fc==106&&tas==98);
   }
+  rf.addEventListener('input',upd);rt.addEventListener('input',upd);
+  $('pIn').addEventListener('click',function(){rf.value=106;rt.value=98;upd()});
+  upd();
 
-  function ans(q, ok) {
-    const fb = document.getElementById('fb-' + q);
-    if (ok) {
-      fb.style.color = '#15803d';
-      fb.textContent = 'Correcto: cumple exactamente con el criterio normativo y clínico del caso.';
-    } else {
-      fb.style.color = '#b91c1c';
-      fb.textContent = 'Incorrecto: revisa el fundamento clínico en el Paso 1 y Paso 4.';
-    }
+  /* útero */
+  var firm=false;
+  $('uBtn').addEventListener('click',function(){
+    firm=!firm;
+    $('uc').className='uc '+(firm?'firm':'soft');
+    $('uc').innerHTML=firm?'Globo de<br>Pinard':'Útero<br>Hipotónico';
+    $('ud').innerHTML=firm?'<strong>Post-intervención (NIC 4026):</strong> Útero firme e involucionado por debajo de cicatriz umbilical. Hemostasia mecánica efectiva en el lecho placentario.':'<strong>Estado inicial:</strong> Tono moderadamente blando a nivel umbilical. Las ligaduras vivientes de Pinard requieren estimulación mecánica y uterotónicos.';
+  });
+
+  /* EVA */
+  var cols=['#22c55e','#4ade80','#86efac','#bef264','#fde047','#facc15','#fbbf24','#fb923c','#f97316','#ef4444','#dc2626'];
+  var eva=$('eva');
+  for(var i=0;i<=10;i++){
+    var b=d.createElement('button');b.textContent=i;b.style.background=cols[i];b.setAttribute('aria-pressed',i===8);b.dataset.n=i;
+    if(i>=9)b.style.color='#fff';
+    eva.appendChild(b);
   }
+  eva.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var n=+b.dataset.n;
+    [].forEach.call(eva.children,function(x){x.setAttribute('aria-pressed',x===b)});
+    var t='EVA '+n+'/10';
+    if(n===8)t+=' (Ingreso)';
+    if(n<=3)t+=' — Meta NOC 2102 lograda (≤3/10)';else t+=' — Por encima de la meta (≤3/10)';
+    $('evares').textContent=t;
+  });
+
+  /* NOC */
+  var inds=[].slice.call(d.querySelectorAll('.ind'));
+  var mode='f';
+  function paint(){
+    inds.forEach(function(el){
+      var v=+el.dataset[mode==='f'?'f':'b'],dia=+el.dataset.d;
+      el.querySelector('.fill').style.width=(v/5*100)+'%';
+      el.querySelector('.fill').style.setProperty('--bs',(5/v*100)+'%');
+      el.querySelector('.dia').style.left='calc('+(dia/5*100)+'% - 2px)';
+    });
+  }
+  function setMode(m){mode=m;$('vFin').setAttribute('aria-pressed',m==='f');$('vBas').setAttribute('aria-pressed',m==='b');paint()}
+  $('vFin').addEventListener('click',function(){setMode('f')});
+  $('vBas').addEventListener('click',function(){setMode('b')});
+  /* animar al entrar: empezar en 0 y llenar */
+  var noc=$('p3');
+  function startBars(){paint()}
+  if('IntersectionObserver' in window&&!reduce){
+    var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){startBars();io2.disconnect()}},{threshold:.15});
+    io2.observe(noc);
+    inds.forEach(function(el){el.querySelector('.dia').style.left='calc('+(+el.dataset.d/5*100)+'% - 2px)'});
+    window.addEventListener('beforeprint',startBars);
+  }else paint();
+
+  /* checklist */
+  var cks=[].slice.call(d.querySelectorAll('.ck'));
+  function prog(){
+    var n=cks.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).length;
+    $('pt').textContent='Progreso Checklist: '+n+' / '+cks.length+' ejecutadas';
+    $('pb').style.width=(n/cks.length*100)+'%';
+  }
+  cks.forEach(function(c){c.addEventListener('click',function(){
+    c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');prog();
+  })});
+  prog();
+
+  /* autoevaluación */
+  [].forEach.call(d.querySelectorAll('.q'),function(q){
+    var fb=q.querySelector('.fb');
+    [].forEach.call(q.querySelectorAll('.opt'),function(o){o.addEventListener('click',function(){
+      [].forEach.call(q.querySelectorAll('.opt'),function(x){x.className='opt'});
+      var ok=o.dataset.v==='1';
+      o.className='opt sel '+(ok?'good':'bad');
+      fb.className='fb '+(ok?'good':'bad');
+      fb.textContent=ok?'Correcto: cumple exactamente con el criterio normativo y clínico del caso.':'Incorrecto: revisa el fundamento clínico en el Paso 1 y Paso 4.';
+    })});
+  });
+})();
 </script>
 </body>
 </html>
