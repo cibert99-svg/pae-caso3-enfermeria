@@ -201,7 +201,10 @@ body.compact .note{display:none}
   .wrap{padding:0;max-width:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .reveal.pre{opacity:1 !important;transform:none !important}
-  .step,.box,.hero,.q{break-inside:avoid;box-shadow:none}
+  .step,.box,.hero,.q{box-shadow:none}
+  .step,.box{break-inside:auto}
+  .hero,.sh,.q,.stat,.vt,.uter,.note,.ind,.tagp,.tagd{break-inside:avoid}
+  h1,h2,h3,.sh,.nic,.tagp,.tagd,.sub,.prog{break-after:avoid}
   .hero{border-radius:12px}
   .ck{break-inside:avoid}
   .opt{border-color:#94a3b8}
