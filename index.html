@@ -181,6 +181,11 @@ body.compact .note{display:none}
 
 /* nuevos bloques */
 .sh .tabs-hdr{margin-top:12px;background:rgba(0,0,0,.22);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pane{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.pane[hidden]{display:none}
+.pane.fade{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.hp[aria-selected="true"]{background:#fff;color:#4c1d95;border-color:#fff}
 .hp{background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px;text-align:left;border:1px solid rgba(255,255,255,.25);transition:background .2s,transform .15s}
 .hp:hover{background:rgba(255,255,255,.3);transform:translateX(2px)}
 .letter{flex:0 0 40px;height:40px;border-radius:50%;background:#f59e0b;color:#fff;font-weight:900;font-size:1.1rem;display:grid;place-items:center}
@@ -192,12 +197,6 @@ body.compact .note{display:none}
 .dcard h3{font-size:1.1rem}
 .diag{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:6px}
 .diag svg{display:block;width:100%;height:auto}
-.play{position:absolute;border:0;border-radius:50%;background:rgba(255,255,255,.96);box-shadow:0 4px 14px rgba(15,23,42,.3);display:grid;place-items:center;color:#475569;transition:all .3s}
-.play.big{width:68px;height:68px;left:calc(50% - 34px);top:calc(50% - 34px)}
-.play.small{width:38px;height:38px;right:10px;top:10px}
-.play svg{width:46%;height:46%}
-.play .ip{display:block}.play .ia{display:none}
-.play.small .ip{display:none}.play.small .ia{display:block}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @keyframes flow{to{stroke-dashoffset:-24}}
 @keyframes drop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(16px);opacity:0}}
@@ -263,7 +262,8 @@ body.compact .note{display:none}
   .sb{gap:0;padding:10px}
   .step{margin-top:12px}
   .box p,.box ul,.ck,.opt,.note{font-size:.85rem}
-  .play,.tabs,.hp,.acc-b .chev{display:none !important}
+    .pane,.pane[hidden]{display:block !important;animation:none !important}
+  .pane>*+*,.pane+.pane{margin-top:14px}
   .acc-p{grid-template-rows:1fr !important}
   .tp[hidden]{display:block !important}
   .tp{margin-top:8px}
@@ -339,14 +339,13 @@ body.compact .note{display:none}
           <rect x="14" y="214" width="92" height="26" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
           <text x="60" y="225" text-anchor="middle" font-size="8" font-weight="800" fill="#713f12" font-family="sans-serif">Sonda Foley</text>
           <text x="60" y="235" text-anchor="middle" font-size="8" fill="#713f12" font-family="sans-serif">45 mL/h</text>
-          <path class="fl" d="M60 150 Q100 144 156 152" fill="none" stroke="#4338ca" stroke-width="2" stroke-dasharray="5 4"/>
-          <text x="166" y="146" font-size="8" font-weight="800" fill="#3730a3" font-family="sans-serif">Herida Pfannenstiel</text>
-          <text x="166" y="156" font-size="7" fill="#3730a3" font-family="sans-serif">(apósito limpio y seco)</text>
+          <path class="fl" d="M60 150 Q100 144 198 152" fill="none" stroke="#4338ca" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="206" y="146" font-size="8" font-weight="800" fill="#3730a3" font-family="sans-serif">Herida Pfannenstiel</text>
+          <text x="206" y="156" font-size="7" fill="#3730a3" font-family="sans-serif">(apósito limpio y seco)</text>
           <circle class="dr" cx="150" cy="206" r="3" fill="#be123c"/><circle class="dr dr2" cx="146" cy="206" r="3" fill="#be123c"/><circle class="dr dr3" cx="154" cy="206" r="3" fill="#be123c"/>
           <rect x="118" y="224" width="170" height="18" rx="6" fill="#ffe4e6" stroke="#be123c"/>
           <text x="203" y="236" text-anchor="middle" font-size="8.5" font-weight="800" fill="#9f1239" font-family="sans-serif">Loquios: ~250 mL acum.</text>
         </svg>
-          <button class="play big" id="playBtn" aria-label="Reproducir animación del diagrama" aria-pressed="false"><svg class="ip" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg><svg class="ia" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
         </div>
         <div class="labs">
           <button class="lab l1" aria-pressed="false" data-n="Anemia leve preoperatoria: menor al punto de corte gestacional de 11.0 g/dL."><small>Hb Preop</small><b>10.6 g/dL</b></button>
@@ -445,8 +444,9 @@ body.compact .note{display:none}
   <!-- PASO 2 -->
   <section class="step s2 reveal" id="p2">
     <div class="sh"><div class="num">2</div><div><h2>PASO 2: DIAGNÓSTICOS DE ENFERMERÍA (TAXONOMÍA NANDA-I)</h2><p>Priorización Clínica</p>
-      <div class="tabs-hdr"><button class="hp" data-act="dx">Diagnósticos Formulados</button><button class="hp" data-act="why">¿Por qué 00206 y no 00205?</button><button class="hp" data-act="pes">Desglose PES y Reglas</button></div></div></div>
+      <div class="tabs-hdr" role="tablist" aria-label="Contenido del Paso 2"><button class="hp" role="tab" id="hp-dx" data-pane="dx" aria-selected="true" aria-controls="pn-dx">Diagnósticos Formulados</button><button class="hp" role="tab" id="hp-why" data-pane="why" aria-selected="false" aria-controls="pn-why">¿Por qué 00206 y no 00205?</button><button class="hp" role="tab" id="hp-pes" data-pane="pes" aria-selected="false" aria-controls="pn-pes">Desglose PES y Reglas</button></div></div></div>
     <div class="sb">
+      <div class="pane" id="pn-dx" role="tabpanel" aria-labelledby="hp-dx">
       <div class="box red" id="dxs">
         <span class="tagp">PRIORIDAD 1 (VITAL — ABCDE: C) • DIAGNÓSTICO DE RIESGO</span><br>
         <span class="tagd">Dominio 11: Seguridad/Protección • Clase 2: Lesión física</span>
@@ -461,8 +461,10 @@ body.compact .note{display:none}
         <p><strong>Enunciado:</strong> Dolor agudo (00132) <strong>r/c</strong> agente lesivo físico (traumatismo tisular quirúrgico secundario a cesárea iterativa con herida tipo Pfannenstiel), <strong>m/p</strong> expresión verbal de dolor intenso (<em>"siento como si me jalaran por dentro"</em>), puntuación EVA 8/10 y taquicardia (FC 106 lpm).</p>
         <div class="note" style="border-color:#6d28d9"><strong>Regla taxonómica:</strong> El dolor agudo descarga catecolaminas que elevan la FC (106 lpm); aliviarlo estabiliza la hemodinamia y facilita el apego y la lactancia materna.</div>
       </div>
+      </div>
 
-      <div class="acc reveal" id="razon">
+      <div class="pane" id="pn-why" role="tabpanel" aria-labelledby="hp-why" hidden>
+      <div class="acc" id="razon">
         <h3>Razonamiento Clínico: ¿Por qué priorizar 00206 Riesgo de sangrado sobre 00205 Riesgo de shock?</h3>
         <button class="acc-b" aria-expanded="true" aria-controls="a1"><span>1. Causa Primaria Activa y Prevenible (00206)</span><span class="chev" aria-hidden="true">▾</span></button>
         <div class="acc-p open" id="a1"><div><p>La paciente presenta <strong>hipotonía uterina incipiente</strong> (tono moderadamente blando) y una <strong>pérdida hemática acumulada</strong> de aprox. 250 mL. Actuar directamente sobre la contracción miometrial permite frenar el sangrado antes de instaurarse un estado de choque.</p></div></div>
@@ -473,8 +475,10 @@ body.compact .note{display:none}
         <button class="acc-b" aria-expanded="false" aria-controls="a2"><span>¿Por qué 00206 y no 00205 (Riesgo de shock)?</span><span class="chev" aria-hidden="true">▾</span></button>
         <div class="acc-p" id="a2"><div><p>Porque la causa primaria activa es la hipotonía uterina posparto; actuar sobre la contractilidad miometrial detiene la pérdida hemática antes de instaurarse un estado de choque establecido.</p></div></div>
       </div>
+      </div>
 
-      <div class="cmp reveal" id="estruct">
+      <div class="pane" id="pn-pes" role="tabpanel" aria-labelledby="hp-pes" hidden>
+      <div class="cmp" id="estruct">
         <h3>Estructura Taxonómica Comparada (Formato PE vs. Formato PES)</h3>
         <div class="tabs" role="tablist">
           <button role="tab" id="tabPE" aria-selected="true" aria-controls="tpPE">Formato PE (Riesgo)</button>
@@ -493,6 +497,7 @@ body.compact .note{display:none}
           <div class="row"><b class="k">[S] Signos y síntomas (m/p):</b> expresión verbal de dolor intenso ("siento como si me jalaran por dentro"), puntuación EVA 8/10 y taquicardia (FC 106 lpm).</div>
           <div class="cap">Formato PES Completo: Problema + Etiología (r/c) + Signos y Síntomas (m/p). Fórmula: [Etiqueta diagnóstica] r/c [Factor relacionado] m/p [Características definitorias].</div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -717,14 +722,10 @@ body.compact .note{display:none}
 
 
   /* nuevos: diagrama, laboratorio, acordeón, pestañas */
-  var diag=$('diag'),pb=$('playBtn');
-  pb.addEventListener('click',function(){
-    var on=!diag.classList.contains('on');
-    diag.classList.toggle('on',on);
-    pb.classList.toggle('big',!on);pb.classList.toggle('small',on);
-    pb.setAttribute('aria-pressed',on);
-    pb.setAttribute('aria-label',on?'Pausar animación del diagrama':'Reproducir animación del diagrama');
-  });
+  var diag=$('diag');
+  if('IntersectionObserver' in window&&!reduce){
+    new IntersectionObserver(function(es){es.forEach(function(e){diag.classList.toggle('on',e.isIntersecting)})},{threshold:.2}).observe(diag);
+  }
   var labs=[].slice.call(d.querySelectorAll('.lab'));
   labs.forEach(function(l){l.addEventListener('click',function(){
     var was=l.getAttribute('aria-pressed')==='true';
@@ -737,7 +738,6 @@ body.compact .note{display:none}
     b.setAttribute('aria-expanded',o);
     $(b.getAttribute('aria-controls')).classList.toggle('open',o);
   })});
-  function openAcc(id){var b=d.querySelector('[aria-controls="'+id+'"]');b.setAttribute('aria-expanded','true');$(id).classList.add('open')}
   function tab(w){
     var pe=w==='PE';
     $('tabPE').setAttribute('aria-selected',pe);$('tabPES').setAttribute('aria-selected',!pe);
@@ -745,12 +745,15 @@ body.compact .note{display:none}
   }
   $('tabPE').addEventListener('click',function(){tab('PE')});
   $('tabPES').addEventListener('click',function(){tab('PES')});
-  function go(el){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
-  [].forEach.call(d.querySelectorAll('.hp'),function(b){b.addEventListener('click',function(){
-    var a=b.dataset.act;
-    if(a==='dx')go($('dxs'));
-    else if(a==='why'){openAcc('a2');go($('razon'))}
-    else{tab('PES');go($('estruct'))}
+  var hps=[].slice.call(d.querySelectorAll('.hp'));
+  hps.forEach(function(b){b.addEventListener('click',function(){
+    hps.forEach(function(x){
+      var on=x===b,pn=$('pn-'+x.dataset.pane);
+      x.setAttribute('aria-selected',on);
+      pn.hidden=!on;
+      pn.classList.remove('fade');
+      if(on){void pn.offsetWidth;pn.classList.add('fade')}
+    });
   })});
 
   /* autoevaluación */
